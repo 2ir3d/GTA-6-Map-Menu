@@ -4,6 +4,8 @@ public class CameraHandling : MonoBehaviour{
 
     [SerializeField] Transform camTransform;
 
+    float targetYRotation;
+
 
     [Header("Values")]
     [SerializeField] private float maxHeight;
@@ -28,6 +30,7 @@ public class CameraHandling : MonoBehaviour{
 
     void Update(){
         // When low enough and thirdDimensionToggled on
+        // Might have to put this if function in a seperate method (idk how I'd call it so I guess it stays here)
         if (camState == cameraState.veryClose && thirdDimensionToggled){
 
             // Value between 0 -> 1
@@ -36,36 +39,49 @@ public class CameraHandling : MonoBehaviour{
             float targetXRotationValue = Mathf.Lerp(maxAngle, minAngle, targetXRotationInvLerp);
 
             // I could replace targetRotation with transform.localRotation, but looks prettier in code ig
-            Quaternion targetRotation = Quaternion.Euler(targetXRotationValue, transform.eulerAngles.y, transform.eulerAngles.z);
+            Quaternion targetRotation = Quaternion.Euler(targetXRotationValue, targetYRotation, 0);
             //transform.localRotation = targetRotation; // I guess I needed targetRotation anyways lol
             transform.localRotation = Quaternion.Slerp(transform.localRotation, targetRotation, 2.5f * Time.deltaTime);
 
-            if (transform.localRotation.x > targetRotation.x - 0.1f) isTransitioning = true;
+            // Prevents the camera from jittering randomly
+            if (transform.localEulerAngles.x - 360 > targetXRotationValue + 0.05f) isTransitioning = true;
             else isTransitioning = false;
 
             thirdDimensionOn = true;
         }else{
-            Quaternion topDownRotation = Quaternion.Euler(0, 0, 0);
+            Quaternion topDownRotation = Quaternion.Euler(0, transform.localRotation.y, transform.localRotation.z);
             transform.localRotation = Quaternion.Lerp(transform.localRotation, topDownRotation, 2.5f * Time.deltaTime);
 
-            if (transform.localRotation.x > topDownRotation.x - 0.1f) isTransitioning = true;
+            // Prevents the camera from jittering randomly again
+            if (transform.localRotation.x < topDownRotation.x - 0.1f) isTransitioning = true;
             else isTransitioning = false;
+
 
             thirdDimensionOn = false;
         }
     }
 
-    public void adjustPosition(float input){
+    public void adjustPosition(float verticalInput, float horizontalInput){
+        // Depending on the rotation of this object you go forward and to the side if you are able to understand this masterpiece :3
+        Quaternion direction = Quaternion.Euler(0, transform.eulerAngles.y, 0);
+        Vector3 targetPosition = transform.localPosition;
 
+        float heightMultiplicator = Mathf.InverseLerp(minHeight, maxHeight, camTransform.position.y) + 1;
+
+        targetPosition += direction * new Vector3(horizontalInput * heightMultiplicator, 0, verticalInput * heightMultiplicator);
+        transform.localPosition = Vector3.Lerp(transform.localPosition, targetPosition, 2.5f * Time.deltaTime);
+
+        // If this I wouldn't have found out how to fix the position of the camera bug with this line I would've lost my shit tbh
+        camTransform.localPosition = new Vector3(0, camTransform.localPosition.y, 0);
     }
 
     public void adjustHeight(float input){
         currentState();
         
         // R2 lower, L2 higher
-        float targetHeight = camTransform.localPosition.y + (input * 10);
+        float targetHeight = camTransform.localPosition.y + (input);
         targetHeight = Mathf.Clamp(targetHeight, minHeight, maxHeight);
-        camTransform.position = new Vector3(camTransform.localPosition.x, targetHeight, transform.localPosition.z);
+        camTransform.localPosition = new Vector3(camTransform.localPosition.x, targetHeight, transform.localPosition.z);
 
         // When low enough and thirdDimensionToggled on
         if (camState == cameraState.veryClose && thirdDimensionToggled && !isTransitioning){
@@ -73,16 +89,16 @@ public class CameraHandling : MonoBehaviour{
             float targetXRotationInvLerp = Mathf.InverseLerp(maxthirdDimensionHeight, minHeight, camTransform.localPosition.y);
             // Transitioning between the max and min angle depending on the height ratio (targetXRotationInvLerp) :)
             float targetXRotationValue = Mathf.Lerp(maxAngle, minAngle, targetXRotationInvLerp);
-
+            
             // I could replace targetRotation with transform.localRotation, but looks prettier in code ig
-            Quaternion targetRotation = Quaternion.Euler(targetXRotationValue, transform.eulerAngles.y, transform.eulerAngles.z);
+            Quaternion targetRotation = Quaternion.Euler(targetXRotationValue, targetYRotation, 0);
             transform.localRotation = targetRotation;
 
             thirdDimensionOn = true;
         }
     }
 
-    void currentState(){ // Checking currentState (maybe shouldn't update depending on input; could create bugs idk)
+    void currentState(){ // Checking currentState (maybe shouldn't update depending on input; could create bugs idk; Tested it, currently no bugs occuring, so it can stay)
         if(camTransform.localPosition.y <= maxthirdDimensionHeight){
             camState = cameraState.veryClose;
         }else if(camTransform.localPosition.y <= maxCloseHeight){
@@ -95,12 +111,11 @@ public class CameraHandling : MonoBehaviour{
     public void rotateYCameraObjective(float input){
         // When 3D mode y rotation able
         if(thirdDimensionOn){
-            // Logic here
-
+            targetYRotation += input;
         }
     }
 
-    public void toggle3D(){
+    public void toggle3D(){ // Simple toggling
         if (thirdDimensionToggled) thirdDimensionToggled = false;
         else thirdDimensionToggled = true;
     }

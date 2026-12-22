@@ -1,0 +1,120 @@
+{
+    "version": 1,
+    "name": "PS5Controller",
+    "maps": [
+        {
+            "name": "Camera",
+            "id": "aabb4185-00f2-4e0b-b464-a2c084b054b1",
+            "actions": [
+                {
+                    "name": "LowerCamera",
+                    "type": "Value",
+                    "id": "b689230a-1b49-4006-a742-1ff5d0fdb460",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
+                    "name": "RiseCamera",
+                    "type": "Value",
+                    "id": "42ad8179-a0d5-4c27-9eae-db75d707b7a7",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
+                    "name": "MoveCamera",
+                    "type": "Value",
+                    "id": "a8c253f2-5e1c-42b9-ad91-196d604d123b",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
+                    "name": "RotateCamera",
+                    "type": "Value",
+                    "id": "b3af0f86-66ff-4fd8-8641-65bd073786e3",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
+                    "name": "Toggle3D",
+                    "type": "Button",
+                    "id": "e338cca6-5123-49f0-acb4-2424bdf8d931",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "dca29209-9996-4d23-ae7f-ac56406172be",
+                    "path": "<Gamepad>/rightTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LowerCamera",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "27ccba90-5410-4e9a-b708-a23ea0df3106",
+                    "path": "<Gamepad>/leftTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "RiseCamera",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "eec3aac2-d000-4015-83fe-3e180b109892",
+                    "path": "<Gamepad>/leftStick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MoveCamera",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "955c3b03-c7ae-4090-890b-160a163c48ea",
+                    "path": "<Gamepad>/rightStick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "RotateCamera",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2ab54dce-4a8d-4aa1-9412-3a3ca5b79cc5",
+                    "path": "<Gamepad>/rightStickPress",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Toggle3D",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

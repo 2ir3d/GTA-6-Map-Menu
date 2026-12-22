@@ -2300,7 +2300,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1688493185}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -2321,6 +2321,56 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraInputManager
   handling: {fileID: 1688493188}
+  moveAction:
+    m_Name: Move
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: cc33cdb7-ed16-46d0-a8df-ca4c552959ac
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
+  rotateAction:
+    m_Name: Rotate
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 4c9b8e18-77f6-4be8-9d87-b8ef348df1d2
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
+  lowerAction:
+    m_Name: Lower
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: f8bc942e-daa4-4d80-8004-a95ec9e70504
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
+  riseAction:
+    m_Name: Rise
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: c0107c78-ab2b-429c-b72a-9a9682981286
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
+  toggle3DAction:
+    m_Name: Toggle 3D
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: dfa9b550-5b88-4dd0-9c5f-d5c0d1598666
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
 --- !u!114 &1688493188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2343,6 +2393,7 @@ MonoBehaviour:
   camState: 0
   thirdDimensionOn: 0
   thirdDimensionToggled: 1
+  isTransitioning: 0
 --- !u!1 &1716608519
 GameObject:
   m_ObjectHideFlags: 0
