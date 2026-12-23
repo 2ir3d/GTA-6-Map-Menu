@@ -29,33 +29,33 @@ public class CameraInputManager : MonoBehaviour{
 
     void Update(){
         Vector2 moveValue = moveAction.ReadValue<Vector2>();
-        handling.adjustPosition(moveValue.y, moveValue.x);
+        handling.AdjustPosition(moveValue.y, moveValue.x);
 
         Vector2 rotateValue = rotateAction.ReadValue<Vector2>();
-        handling.rotateYCameraObjective(rotateValue.x);
+        handling.RotateYCameraObjective(rotateValue.x);
 
         float lowerValue = lowerAction.ReadValue<float>();
         float riseValue = riseAction.ReadValue<float>();
-        handling.adjustHeight(-lowerValue);
-        handling.adjustHeight(riseValue);
+        handling.AdjustHeight(-lowerValue);
+        handling.AdjustHeight(riseValue);
 
-        if (toggle3DAction.WasPressedThisFrame()) handling.toggle3D();
+        if (toggle3DAction.WasPressedThisFrame()) handling.Toggle3D();
 
         temporaryKeyboardInputs();
     }
 
     void temporaryKeyboardInputs(){
-        if(Input.GetKey(KeyCode.E)) handling.adjustHeight(1);        
-        if(Input.GetKey(KeyCode.Q)) handling.adjustHeight(-1);
+        if(Input.GetKey(KeyCode.E)) handling.AdjustHeight(1);        
+        if(Input.GetKey(KeyCode.Q)) handling.AdjustHeight(-1);
 
         float verticalInput = Input.GetAxis("Vertical");
         float horizontalInput = Input.GetAxis("Horizontal");
-        handling.adjustPosition(verticalInput, horizontalInput);
+        handling.AdjustPosition(verticalInput, horizontalInput);
 
-        if(Input.GetKey(KeyCode.C)) handling.rotateYCameraObjective(1);
-        if(Input.GetKey(KeyCode.X)) handling.rotateYCameraObjective(-1);
+        if(Input.GetKey(KeyCode.C)) handling.RotateYCameraObjective(1);
+        if(Input.GetKey(KeyCode.X)) handling.RotateYCameraObjective(-1);
 
 
-        if(Input.GetKeyDown(KeyCode.Space)) handling.toggle3D();
+        if(Input.GetKeyDown(KeyCode.Space)) handling.Toggle3D();
     }
 }
