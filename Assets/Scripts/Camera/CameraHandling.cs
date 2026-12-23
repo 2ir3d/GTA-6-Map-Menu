@@ -29,6 +29,8 @@ public class CameraHandling : MonoBehaviour{
 
 
     void Update(){
+        /*Quaternion endRotation;
+
         // When low enough and thirdDimensionToggled on
         // Might have to put this if function in a seperate method (idk how I'd call it so I guess it stays here)
         if (camState == cameraState.veryClose && thirdDimensionToggled){
@@ -41,7 +43,7 @@ public class CameraHandling : MonoBehaviour{
             // I could replace targetRotation with transform.localRotation, but looks prettier in code ig
             Quaternion targetRotation = Quaternion.Euler(targetXRotationValue, targetYRotation, 0);
             //transform.localRotation = targetRotation; // I guess I needed targetRotation anyways lol
-            transform.localRotation = Quaternion.Slerp(transform.localRotation, targetRotation, 2.5f * Time.deltaTime);
+            endRotation = Quaternion.Slerp(transform.localRotation, targetRotation, 2.5f * Time.deltaTime);
 
             // Prevents the camera from jittering randomly
             if (transform.localEulerAngles.x - 360 > targetXRotationValue + 0.05f) isTransitioning = true;
@@ -49,8 +51,10 @@ public class CameraHandling : MonoBehaviour{
 
             thirdDimensionOn = true;
         }else{
-            Quaternion topDownRotation = Quaternion.Euler(0, transform.localRotation.y, transform.localRotation.z);
-            transform.localRotation = Quaternion.Lerp(transform.localRotation, topDownRotation, 2.5f * Time.deltaTime);
+            Quaternion topDownRotation = Quaternion.Euler(0, 0, 0);
+            endRotation = Quaternion.Lerp(transform.localRotation, topDownRotation, 2.5f * Time.deltaTime);
+
+            targetYRotation = 0;
 
             // Prevents the camera from jittering randomly again
             if (transform.localRotation.x < topDownRotation.x - 0.1f) isTransitioning = true;
@@ -59,6 +63,8 @@ public class CameraHandling : MonoBehaviour{
 
             thirdDimensionOn = false;
         }
+
+        transform.rotation = Quaternion.Euler(endRotation.eulerAngles.x, endRotation.eulerAngles.y, 0);*/
     }
 
     public void adjustPosition(float verticalInput, float horizontalInput){
@@ -66,7 +72,7 @@ public class CameraHandling : MonoBehaviour{
         Quaternion direction = Quaternion.Euler(0, transform.eulerAngles.y, 0);
         Vector3 targetPosition = transform.localPosition;
 
-        float heightMultiplicator = Mathf.InverseLerp(minHeight, maxHeight, camTransform.position.y) + 1;
+        float heightMultiplicator = Mathf.InverseLerp(minHeight, maxHeight, camTransform.position.y) + 2;
 
         targetPosition += direction * new Vector3(horizontalInput * heightMultiplicator, 0, verticalInput * heightMultiplicator);
         transform.localPosition = Vector3.Lerp(transform.localPosition, targetPosition, 2.5f * Time.deltaTime);
@@ -77,12 +83,13 @@ public class CameraHandling : MonoBehaviour{
 
     public void adjustHeight(float input){
         currentState();
-        
+
         // R2 lower, L2 higher
         float targetHeight = camTransform.localPosition.y + (input);
         targetHeight = Mathf.Clamp(targetHeight, minHeight, maxHeight);
         camTransform.localPosition = new Vector3(camTransform.localPosition.x, targetHeight, transform.localPosition.z);
 
+        Quaternion endRotation;
         // When low enough and thirdDimensionToggled on
         if (camState == cameraState.veryClose && thirdDimensionToggled && !isTransitioning){
             // Value between 0 -> 1
@@ -92,10 +99,20 @@ public class CameraHandling : MonoBehaviour{
             
             // I could replace targetRotation with transform.localRotation, but looks prettier in code ig
             Quaternion targetRotation = Quaternion.Euler(targetXRotationValue, targetYRotation, 0);
-            transform.localRotation = targetRotation;
+            endRotation = Quaternion.Lerp(transform.localRotation, targetRotation, 2.5f * Time.deltaTime);
 
             thirdDimensionOn = true;
+        }else{
+            Quaternion topDownRotation = Quaternion.Euler(0, 0, 0);
+            endRotation = Quaternion.Lerp(transform.localRotation, topDownRotation, 2.5f * Time.deltaTime);
+
+            targetYRotation = 0;
+
+            thirdDimensionOn = false;
         }
+
+        transform.rotation = Quaternion.Euler(endRotation.eulerAngles.x, endRotation.eulerAngles.y, 0);
+
     }
 
     void currentState(){ // Checking currentState (maybe shouldn't update depending on input; could create bugs idk; Tested it, currently no bugs occuring, so it can stay)
