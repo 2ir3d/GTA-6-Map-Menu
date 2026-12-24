@@ -33,6 +33,7 @@ public class CameraInputManager : MonoBehaviour{
 
         Vector2 rotateValue = rotateAction.ReadValue<Vector2>();
         handling.RotateYCameraObjective(rotateValue.x);
+        handling.RotateXCameraObjective(-rotateValue.y);
 
         float lowerValue = lowerAction.ReadValue<float>();
         float riseValue = riseAction.ReadValue<float>();
@@ -44,7 +45,7 @@ public class CameraInputManager : MonoBehaviour{
         temporaryKeyboardInputs();
     }
 
-    void temporaryKeyboardInputs(){
+    void temporaryKeyboardInputs(){ // I'll let this stay incase I am not able to use my controller for testing or might actually have to bind the keys in the InputSystem
         if(Input.GetKey(KeyCode.E)) handling.AdjustHeight(1);        
         if(Input.GetKey(KeyCode.Q)) handling.AdjustHeight(-1);
 

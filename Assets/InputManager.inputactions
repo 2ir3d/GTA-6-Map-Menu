@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "name": "PS5Controller",
+    "name": "InputManager",
     "maps": [
         {
             "name": "Camera",
