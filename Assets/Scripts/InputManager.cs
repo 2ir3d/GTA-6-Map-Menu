@@ -1,9 +1,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class CameraInputManager : MonoBehaviour{
+public class InputManager : MonoBehaviour{
 
     [SerializeField] CameraHandling handling;
+    [SerializeField] UIManager uiManager;
 
 
     [Header("Camera")]
@@ -12,6 +13,8 @@ public class CameraInputManager : MonoBehaviour{
     [SerializeField] InputAction lowerAction;
     [SerializeField] InputAction riseAction;
     [SerializeField] InputAction toggle3DAction;
+    [SerializeField] InputAction rightAction;
+    [SerializeField] InputAction leftAction;
 
 
     void Start(){
@@ -24,6 +27,8 @@ public class CameraInputManager : MonoBehaviour{
         lowerAction = InputSystem.actions.FindAction("Camera/LowerCamera");
         riseAction = InputSystem.actions.FindAction("Camera/RiseCamera");
         toggle3DAction = InputSystem.actions.FindAction("Camera/Toggle3D");
+        rightAction = InputSystem.actions.FindAction("Camera/Right");
+        leftAction = InputSystem.actions.FindAction("Camera/Left");
     }
 
 
@@ -40,7 +45,10 @@ public class CameraInputManager : MonoBehaviour{
         handling.AdjustHeight(-lowerValue);
         handling.AdjustHeight(riseValue);
 
-        if (toggle3DAction.WasPressedThisFrame()) handling.Toggle3D();
+        if(toggle3DAction.WasPressedThisFrame()) handling.Toggle3D();
+
+        if (rightAction.WasPressedThisFrame()) uiManager.rightArrow();
+        if (leftAction.WasPressedThisFrame()) uiManager.leftArrow();
 
         temporaryKeyboardInputs();
     }
