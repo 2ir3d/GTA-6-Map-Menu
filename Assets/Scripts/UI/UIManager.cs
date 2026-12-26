@@ -18,9 +18,23 @@ public class UIManager : MonoBehaviour{
 
 
     [Header("Activities Panel")]
+
     [SerializeField] RectTransform activitiesPanel;
     [SerializeField] RectTransform miniActivitiesPanel;
-
+    [SerializeField] TMP_Text typeOfActivitiesText;
+    float activitiesTextValue;
+    enum CurrentActivity{
+        personal,
+        story, 
+        robberies,
+        activities,
+        exploration,
+        vehicles,
+        ammunation,
+        style,
+        foodanddrink
+    };
+    [SerializeField] CurrentActivity currentActivity; 
 
 
     [SerializeField] float activitiesOpenWidth = 545f;
@@ -30,12 +44,11 @@ public class UIManager : MonoBehaviour{
     [SerializeField] float widthVariable;
 
     [SerializeField] bool activitiesMenuOpen;
-    bool closeAble = true; // Sollte nh methode werden und fürs testen erstmal noch true bevor wir die missionen und activitäten hinzufügen
+    [SerializeField] bool closeAble;
 
     [Header("Map UI")]
     [SerializeField] TMP_Text dimensionToggleText;
-
-
+    [SerializeField] TMP_Text exitNCloseText;
 
 
     [Header("Colors")]
@@ -45,11 +58,16 @@ public class UIManager : MonoBehaviour{
     [SerializeField] Color blackTransparentColor;
     [SerializeField] float colorVariable;
 
+    void Start(){
+        currentActivity = CurrentActivity.story;
+    }
+
 
     void LateUpdate(){
         UpdateToggleDimensionText();
+        UpdateExitText();
 
-        if(activitiesMenuOpen) ShowBigActivitiesPanel();
+        if (activitiesMenuOpen) ShowBigActivitiesPanel();
         else HideBigActivitiesPanel();
     }
 
@@ -62,14 +80,31 @@ public class UIManager : MonoBehaviour{
         }
     }
 
+    void UpdateExitText(){
+        if(activitiesMenuOpen){
+            exitNCloseText.text = "CLOSE MENU";
+        }else{
+            exitNCloseText.text = "EXIT";
+        }
+    }
+
     void ShowBigActivitiesPanel(){
         HideUpperPanel();
 
         miniActivitiesPanel.transform.GetComponent<Image>().enabled = false;
 
-        if(widthVariable <= 1) widthVariable = Mathf.MoveTowards(widthVariable, 1, Time.deltaTime * 3f);
+        widthVariable = Mathf.MoveTowards(widthVariable, 1, Time.deltaTime * 3f);
         targetWidthVariable = Mathf.Lerp(targetWidthVariable, activitiesOpenWidth, widthVariable);
         activitiesPanel.sizeDelta = new Vector2(targetWidthVariable, activitiesPanel.sizeDelta.y);
+
+        // Fade in of text top left
+        activitiesTextValue = Mathf.MoveTowards(activitiesTextValue, 1, Time.deltaTime * 10f);
+        typeOfActivitiesText.color = Color.Lerp(whiteTransparentColor, normalColor, activitiesTextValue);
+
+        // Text front left based on current activity
+        if(currentActivity == CurrentActivity.foodanddrink) typeOfActivitiesText.text = "FOOD & DRINK";
+        else if(currentActivity == CurrentActivity.ammunation) typeOfActivitiesText.text = "AMMU-NATIONS";
+        else typeOfActivitiesText.text = currentActivity.ToString().ToUpper();
     }
 
 
@@ -78,9 +113,13 @@ public class UIManager : MonoBehaviour{
 
         miniActivitiesPanel.transform.GetComponent<Image>().enabled = true;
 
-        if (widthVariable >= 0) widthVariable = Mathf.MoveTowards(widthVariable, 0, Time.deltaTime * 3f);
+        widthVariable = Mathf.MoveTowards(widthVariable, 0, Time.deltaTime * 3f);
         targetWidthVariable = Mathf.Lerp(targetWidthVariable, activitiesCloseWidth, widthVariable);
         activitiesPanel.sizeDelta = new Vector2(targetWidthVariable, activitiesPanel.sizeDelta.y);
+
+        // Fade out of text top left
+        activitiesTextValue = Mathf.MoveTowards(activitiesTextValue, 0, Time.deltaTime * 10f);
+        typeOfActivitiesText.color = Color.Lerp(whiteTransparentColor, normalColor, activitiesTextValue);
     }
 
     void HideUpperPanel(){
@@ -117,16 +156,40 @@ public class UIManager : MonoBehaviour{
         upperPanel.sizeDelta = new Vector2(upperPanel.sizeDelta.x, targetHeight);
     }
 
-    public void rightArrow(){
-        if (!activitiesMenuOpen){
-            activitiesMenuOpen = true;
-        }
-    }
-
-    public void leftArrow(){
-        if (activitiesMenuOpen && closeAble){
+    public void closeMenu(){
+        if (activitiesMenuOpen){
             activitiesMenuOpen = false;
         }
     }
 
+    public void rightArrow(){
+        if (!activitiesMenuOpen){
+            activitiesMenuOpen = true;
+            closeAble = false;
+        }else if(activitiesMenuOpen && closeAble) closeAble = true;
+        
+    }
+
+    public void leftArrow(){
+        if(activitiesMenuOpen && closeAble) activitiesMenuOpen = false;
+        else if(activitiesMenuOpen && !closeAble) closeAble = true;
+    }
+
+    public void upArrow(){
+        if (activitiesMenuOpen && closeAble){
+            int currentActivityIndex = (int) currentActivity;
+            if(currentActivityIndex != 0){
+                currentActivity = (CurrentActivity)currentActivityIndex - 1;
+            }
+        }
+    }
+
+    public void downArrow(){
+        if (activitiesMenuOpen && closeAble){
+            int currentActivityIndex = (int)currentActivity;
+            if (currentActivityIndex != 8){
+                currentActivity = (CurrentActivity)currentActivityIndex + 1;
+            }
+        }
+    }
 }

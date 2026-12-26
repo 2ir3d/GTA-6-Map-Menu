@@ -15,6 +15,9 @@ public class InputManager : MonoBehaviour{
     [SerializeField] InputAction toggle3DAction;
     [SerializeField] InputAction rightAction;
     [SerializeField] InputAction leftAction;
+    [SerializeField] InputAction downAction;
+    [SerializeField] InputAction upAction;
+    [SerializeField] InputAction closeAction;
 
 
     void Start(){
@@ -29,6 +32,9 @@ public class InputManager : MonoBehaviour{
         toggle3DAction = InputSystem.actions.FindAction("Camera/Toggle3D");
         rightAction = InputSystem.actions.FindAction("Camera/Right");
         leftAction = InputSystem.actions.FindAction("Camera/Left");
+        downAction = InputSystem.actions.FindAction("Camera/Down");
+        upAction = InputSystem.actions.FindAction("Camera/Up");
+        closeAction = InputSystem.actions.FindAction("Camera/Close");
     }
 
 
@@ -47,8 +53,12 @@ public class InputManager : MonoBehaviour{
 
         if(toggle3DAction.WasPressedThisFrame()) handling.Toggle3D();
 
-        if (rightAction.WasPressedThisFrame()) uiManager.rightArrow();
-        if (leftAction.WasPressedThisFrame()) uiManager.leftArrow();
+        if(rightAction.WasPressedThisFrame()) uiManager.rightArrow();
+        if(leftAction.WasPressedThisFrame()) uiManager.leftArrow();
+        if(downAction.WasPressedThisFrame()) uiManager.downArrow();
+        if(upAction.WasPressedThisFrame()) uiManager.upArrow();
+
+        if (closeAction.WasPressedThisFrame()) uiManager.closeMenu();
 
         temporaryKeyboardInputs();
     }

@@ -102,11 +102,9 @@ public class CameraHandling : MonoBehaviour{
         if (thirdDimensionOn){
             if(input > 0.1f){ // 0.25f is the input deadzone of the controller
                 xInput = Mathf.Lerp(0, 20, input);
-                Debug.Log(xInput);
             }
             else if(input < -0.1f){
                 xInput = Mathf.Lerp(0, -20, -input);
-                Debug.Log(xInput);
             }
             else{
                 xInput = 0;
